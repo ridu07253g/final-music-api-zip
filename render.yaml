@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: grtc-music-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: MUSIC_CACHE_DIR
+        value: /tmp/music_cache
+      - key: MUSIC_API_KEY
+        sync: false
